@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check whether a business purchase is affordable and how long it takes to pay for itself.">
+  <title>Motion Desk</title>
+  <link rel="icon" href="./favicon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./boardroom.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-content">
+      <a class="brand" href="./">Motion Desk</a>
+      <div class="top-actions">
+        <button id="theme-toggle" type="button" class="secondary" aria-pressed="false">Dark theme</button>
+        <a href="./guide.docx">Word guide</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Review a business purchase</h1>
+    <p class="intro">See what the purchase earns each month, how much cash it leaves, and when it pays for itself.</p>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="form-title">
+        <div class="panel-head">
+          <h2 id="form-title">Purchase details</h2>
+          <button id="example" type="button" class="secondary" disabled>Load example</button>
+        </div>
+        <form id="purchase-form">
+          <fieldset id="purchase-fields">
+            <label for="title">Purchase name</label>
+            <p class="hint" id="title-help">Give it a short name, such as “Buy a packaging machine”.</p>
+            <input id="title" name="title" maxlength="100" required aria-describedby="title-help">
+
+            <label for="investment">Upfront cost (PKR)</label>
+            <p class="hint" id="investment-help">The full amount you pay once to buy and set it up.</p>
+            <input id="investment" name="investment" type="number" min="1" max="1000000000000" step=".01" required aria-describedby="investment-help">
+
+            <label for="cash">Cash available (PKR)</label>
+            <p class="hint" id="cash-help">Cash the business has available before the purchase.</p>
+            <input id="cash" name="cash" type="number" min="0" max="1000000000000" step=".01" required aria-describedby="cash-help">
+
+            <label for="monthly-sales">Extra monthly sales (PKR)</label>
+            <p class="hint" id="sales-help">How much more you expect to sell each month after the purchase.</p>
+            <input id="monthly-sales" name="monthly_sales" type="number" min="0" max="1000000000000" step=".01" required aria-describedby="sales-help">
+
+            <label for="monthly-costs">Extra monthly costs (PKR)</label>
+            <p class="hint" id="costs-help">New costs you pay each month, such as supplies or wages.</p>
+            <input id="monthly-costs" name="monthly_costs" type="number" min="0" max="1000000000000" step=".01" required aria-describedby="costs-help">
+
+            <div id="ai-option" class="ai-option" hidden>
+              <label class="checkbox"><input id="use-ai" type="checkbox" aria-describedby="ai-help"> Add an AI explanation</label>
+              <p class="hint" id="ai-help">Sends the calculated figures and decision to OpenRouter for a short explanation.</p>
+            </div>
+            <button class="primary" type="submit">Review purchase</button>
+          </fieldset>
+          <p id="form-status" class="hint" role="status" hidden></p>
+          <p id="form-error" class="error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel result" id="result-panel" aria-labelledby="result-title" tabindex="-1">
+        <h2 id="result-title">Review result</h2>
+        <p id="result-empty" class="hint">Fill in the form or load the example, then select Review purchase.</p>
+        <p id="review-error" class="error" role="alert" hidden></p>
+        <div id="review" hidden>
+          <p id="purchase-name"></p>
+          <h3 id="decision"></h3>
+          <p id="explanation"></p>
+
+          <dl id="figures">
+            <div>
+              <dt>Monthly gain</dt>
+              <dd id="monthly-gain"></dd>
+              <dd class="hint">Extra monthly sales minus extra monthly costs.</dd>
+            </div>
+            <div>
+              <dt>Cash left</dt>
+              <dd id="cash-left"></dd>
+              <dd class="hint">Cash available minus the upfront cost.</dd>
+            </div>
+            <div>
+              <dt>Time to pay back</dt>
+              <dd id="payback"></dd>
+              <dd class="hint">Upfront cost divided by monthly gain. The target is 24 months.</dd>
+            </div>
+          </dl>
+          <div id="ai-result" hidden>
+            <h3>AI explanation</h3>
+            <p id="ai-text"></p>
+          </div>
+          <details id="review-notes">
+            <summary>How the reviewers decided</summary>
+            <ul id="notes"></ul>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <details class="saved">
+      <summary>Saved reviews</summary>
+      <p class="hint">Reviews are saved in this browser. Select a purchase to reopen its decision.</p>
+      <p id="history-status" class="hint" role="status">Loading saved reviews…</p>
+      <ul id="history"></ul>
+    </details>
+  </main>
+</body>
+</html>
+
